@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heart Chase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Heart shape SVG clipPath -->
+  <svg width="0" height="0" style="position: absolute;">
+    <defs>
+      <clipPath id="heartClip" clipPathUnits="objectBoundingBox">
+        <path d="M 0.5, 0.25 
+                 C 0.5, 0.25 0.78, 0.02 0.9, 0.25 
+                 C 1.0, 0.5 0.7, 0.75 0.5, 0.95 
+                 C 0.3, 0.75 0.0, 0.5 0.1, 0.25 
+                 C 0.22, 0.02 0.5, 0.25 0.5, 0.25 Z" />
+      </clipPath>
+    </defs>
+  </svg>
+  <div class="game-wrap">
+    <h1 class="title">HEART CHASE</h1>
+    <div class="layout">
+      <div class="board-area">
+        <canvas id="game" width="480" height="480"></canvas>
+        <div id="startOverlay" class="overlay">
+          <h2>HEART CHASE</h2>
+          <img src="girl-idle.png" class="landing-girl" alt="Cute Girl Reference">
+          <p>Press WASD or Arrow Keys to start</p>
+        </div>
+        <div id="gameOverOverlay" class="overlay hidden">
+          <h2>GAME OVER</h2>
+          <p id="finalScoreText"></p>
+          <button id="restartBtn">Play Again</button>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="panel score-box">
+          <div class="score-cols">
+            <div class="score-col">
+              <span class="label">Score</span>
+              <span id="scoreValue">0</span>
+            </div>
+            <div class="score-col">
+              <span class="label">Best</span>
+              <span id="highScoreValue">0</span>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="jar-label">Heart Jar</div>
+          <div class="jar-container">
+            <div class="jar-body">
+              <div id="jarFill" class="jar-fill"></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel instructions">
+          <p><strong>Move:</strong> Arrow keys or WASD</p>
+          <p>💙 Small Heart (Blue) = +1 Level</p>
+          <p>💖 Medium Heart (Pink) = +2 Levels</p>
+          <p>💜 Large Heart (Purple) = +3 Levels</p>
+          <p>💣 Bomb = −1 Level (avoid!)</p>
+          <p>The jar loses 1 level every second!</p>
+          <button id="muteBtn" class="mute-btn">🔊 Sound On</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
